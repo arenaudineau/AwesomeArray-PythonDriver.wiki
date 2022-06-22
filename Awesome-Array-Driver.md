@@ -8,6 +8,12 @@ import aad
 
 Several errors can show up:
 
+#### Missing aad
+```
+ModuleNotFoundError: No module named 'aad'
+```
+The library has not been correctly installed. [...]
+
 #### Missing B1530driver
 ```
 ModuleNotFoundError: Failed to import B1530driver. Please make sure that the B1530driver files are in 'extlibs/B1530Driver'.
