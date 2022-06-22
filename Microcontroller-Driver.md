@@ -1,0 +1,96 @@
+For now, the lib is part of the Awesome Array Driver. You can import it with
+```python
+from aad import mcd
+```
+
+If error messages appear, please refer to the [Awesome Array Driver Wiki](https://github.com/arenaudineau/AwesomeArray-PythonDriver/wiki/Awesome-Array-Driver#missing-b1530driver)
+
+## Initialization
+```python
+m = mcd.MCDriver()
+```
+
+Several errors may occur:
+
+#### Microcontroller not found
+```
+Exception: µc not found, please verify its connection or specify its PID
+```
+
+Make sure the microcontroller is connected. There are two USB port on the board:
+* `PWR` is used to power and program it and is NOT used by the driver, it may be connected to the PC the driver is run from, or another one ;
+* `USR` is used for serial communication and IS used by the driver, it must be connected to the PC the driver is run from ;
+
+By default, the driver is looking for a USB device with a Product IDentifier (`PID`): `22336`.  
+For some reason the board may not have this one. You can either change it by reprogramming the microcontroller (in STM32Cube, in the project, `ioc` file, search `USB DEVICE` on the left, go down, `Product Identifier` (or something else, TODO)) or provide it to the driver:   
+`mcd.MCDriver.print_ports()` will show every device connected and its associated PID. (⚠️ This is NOT `STMicroelectronics STLink Virtual COM Port`)
+
+You can then use:
+```python
+m = mcd.MCDriver(pid={correct_pid})
+```
+
+#### Microcontroller port already open
+```
+TODO: actual error message....
+```
+
+The serial connection is already opened somewhere else, check if there are no other instance of AwesomeArrayDriver running (for example in another Jupyter Notebook ; you may want to interrupt/restart the kernel)
+
+#### Lost microcontroller connection
+```
+msg
+```
+
+## Usage for the Awesome Array Driver
+
+## General Usage
+
+This driver is designed to be a generic interface between the microcontroller that will control the chip to test, and Python. Therefore each of its components are made to be extended very easily.   
+
+Every Python enumerations (in `aad/mcd.py`) used in the driver must exactly match the ones on the µc.  
+The main one is the commands (`CMD`) enum which are the instructions programmed on the microcontroller itself:
+```python
+class CMD(IntEnum):
+  SET_SR     = 0
+  SET_CS     = en_auto() # Will return the next enum val, i.e. 1
+  SET_ADR_R  = en_auto() # 2
+  SET_ADR_C  = en_auto() # 3, etc...
+
+  GET_CTL    = en_auto()
+
+  CLK        = en_auto()
+  CLK_SR     = en_auto()
+  CLK_XNOR   = en_auto()
+
+  ACK_MODE   = en_auto()
+
+  DEBUG_ECHO = en_auto()
+  DEBUG_LED  = en_auto()
+```
+
+For any item of this enumeration, `MCDriver` will generate a function of the exact same name, in lower case (e.g. `MCDriver.set_adr_c` for `CMD.SET_ADR_C`) taking any argument(s) (no verification is done, it is up to the user to respect the commands reference) and may return a value.
+
+The parameters can either be integers - that will be converted into big-endian bytes (Most Significant Bit at the beginning) using the function `mcd.as_bytes({int_param})` - or directly raw [bytes](https://docs.python.org/3/c-api/bytes.html).  
+The return value (if there is one) is a (an array of) byte(s), the endianness is µc-implementation-defined (refer to the reference again) but may be converted to integer when they are big-endian bytes with `mcd.as_int({big_endian_bytes})`.
+
+Whether the command will return a value or not depends on the nature of it:
+<p align="center">
+<img src="https://user-images.githubusercontent.com/107047769/175062085-29591154-8803-4954-a635-6514407845e9.png" alt="Commands type" />
+</p>
+
+A command that returns something is called a `function` command, one that does not is called a `procedure` command. For the MCDriver to know what type the command is, one must add a `procedure` command to the `ACK` flag (with again, an exact match to the C equivalent):
+```python
+class AKC(IntFlag):
+  NONE      = 0x00
+  SET_SR    = 1 << 0
+  FILL_SRs  = 1 << 1
+  SET_CS    = 1 << 2
+  SET_ADR_R = 1 << 3
+  SET_ADR_C = 1 << 4
+  CLK       = 1 << 5
+  CLK_SR    = 1 << 6
+  CLK_XNOR  = 1 << 7
+```
+
+> ⚠️ There is a TODO: for now, the max count of `procedure` command is 7 because the ACK is coded on 8 bits
