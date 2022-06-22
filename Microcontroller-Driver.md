@@ -71,8 +71,8 @@ class CMD(IntEnum):
 
 For any item of this enumeration, `MCDriver` will generate a function of the exact same name, in lower case (e.g. `MCDriver.set_adr_c` for `CMD.SET_ADR_C`) taking any argument(s) (no verification is done, it is up to the user to respect the commands reference) and may return a value.
 
-The parameters can either be integers - that will be converted into big-endian bytes (Most Significant Bit at the beginning) using the function `mcd.as_bytes({int_param})` - or directly raw [bytes](https://docs.python.org/3/c-api/bytes.html).  
-The return value (if there is one) is a (an array of) byte(s), the endianness is µc-implementation-defined (refer to the reference again) but may be converted to integer when they are big-endian bytes with `mcd.as_int({big_endian_bytes})`.
+The parameters can either be integers - that will be converted into little-endian bytes (Least Significant Bit at the beginning) using the function `mcd.as_bytes({int_param})` - or directly raw [bytes](https://docs.python.org/3/c-api/bytes.html).  
+The return value (if there is one) is a (an array of) byte(s), the endianness is µc-implementation-defined (refer to the reference again) but may be converted to integer when they are little-endian bytes with `mcd.as_int({big_endian_bytes})`.
 
 Whether the command will return a value or not depends on the nature of it:
 <p align="center">
