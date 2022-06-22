@@ -79,18 +79,33 @@ Whether the command will return a value or not depends on the nature of it:
 <img src="https://user-images.githubusercontent.com/107047769/175062085-29591154-8803-4954-a635-6514407845e9.png" alt="Commands type" />
 </p>
 
-A command that returns something is called a `function` command, one that does not is called a `procedure` command. For the MCDriver to know what type the command is, one must add a `procedure` command to the `ACK` flag (with again, an exact match to the C equivalent):
+A command that returns something is called a `function` command, one that does not is called a `procedure` command. For the MCDriver to know what type the command is, one must add the `procedure` commands to the `ACK` flag (with again, an exact match to the C equivalent):
 ```python
 class AKC(IntFlag):
   NONE      = 0x00
-  SET_SR    = 1 << 0
-  FILL_SRs  = 1 << 1
-  SET_CS    = 1 << 2
-  SET_ADR_R = 1 << 3
-  SET_ADR_C = 1 << 4
-  CLK       = 1 << 5
-  CLK_SR    = 1 << 6
-  CLK_XNOR  = 1 << 7
+  SET_SR    = en_auto() # For a flag, the next values are 1, 2, 4, 8, 16, ...
+  FILL_SRs  = en_auto()
+  SET_CS    = en_auto()
+  SET_ADR_R = en_auto()
+  SET_ADR_C = en_auto()
+  CLK       = en_auto()
+  CLK_SR    = en_auto()
+  CLK_XNOR  = en_auto()
 ```
 
 > ⚠️ There is a TODO: for now, the max count of `procedure` command is 7 because the ACK is coded on 8 bits
+
+If a command is defined as a `function` (i.e. *not* defined as a `procedure`), calling it will block until Python actually receive the return value from the microcontroller.  
+If a command is defined as a `procedure`, calling it will block until Python receive an ACKnowledgment if it has been asked for, and wont block otherwise.
+
+`ACK`s are messages sent from the microcontroller to Python to *acknowledge* the complete execution of the procedure, in order not to call another one before the µc can handle it.
+
+By default, ACK is not asked for any command (except when initialized through the `AwesomeArrayDriver` which activate them all). To change this setting, you must use the command `ACK_MODE`:
+```python
+m.ack_mode(mcd.ACK.SET_SR | mcd.ACK.FILL_SRs) # Will now ask ACKs for the cmds SET_SR and FILL_SRs
+m.ack_mode(mcd.ACK_ALL) # Will now ask ACKs for every cmds
+m.ack_mode(mcd.ACK_NONE) # Will now never ask for ACKs
+```
+
+> ℹ️ `ACK_MODE` will itself send an ACK if and only if its parameter is *not* mcd.ACK_NONE. It is all handled by the driver.
+
