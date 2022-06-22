@@ -81,7 +81,7 @@ A memristor can be located by three parameters:
 * `row`: its row index in the Test Array ;
 * `bar`: boolean to adress the complementary memristor if True [False by default]
 
-On each of them you can perform the operations: `form`, `set`, `reset` and `read`. The three first does not return anything, the last one returns the memristor value in Ω ohm.
+On each of them you can perform the operations: `form`, `set`, `reset` and `read`. The three first do not return anything, the last one returns the memristor value in Ω ohm.
 
 Words in the Awesome Array are 64 bits long (64x64 * 2 = 8 192 memristors). The constant `aad.SR_WORD_SIZE` is set to this value for more explicit code.
 
