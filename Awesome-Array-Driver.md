@@ -1,7 +1,7 @@
 # Welcome to the AwesomeArray-PythonDriver wiki!
 
 ## Installation verification
-By following the quick installation guide for the README, you should be able to import the library wherever you want:
+By following the quick installation guide from README, you should be able to import the library wherever you want:
 ```python
 import aad
 ```
