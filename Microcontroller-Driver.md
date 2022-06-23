@@ -55,7 +55,7 @@ rv = m.cmd(argument0, argument1, ...) # with rv = None if cmd is a 'procedure' c
     - Argument 1: Input bit state (State.RESET or State.SET)  
     
     
-* `fill_srs`: ['procedure' command]
+* `fill_srs`: ['procedure' command]  
     Fill the five Shift Registers  
     - Arguments 0->7:   Value of SR.WLE, encoded with little endianness
     - Arguments 8->15:  Value of SR.WLO, encoded with little endianness
