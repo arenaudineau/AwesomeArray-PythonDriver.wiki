@@ -99,7 +99,7 @@ rv = m.cmd(argument0, argument1, ...) # with rv = None if cmd is a 'procedure' c
 
 * `ack_mode`:  [special command]  
     Specify the commands which should send acknowledge after completion.  
-    - Argument 0: Flag of the commands (`ACK.NONE`, `ACK_ALL` or combinaison of `ACK.{CMD_NAME_UPPERCASE}` enum)  
+    - Argument 0: Flag of the commands (`ACK.NONE`, `ACK_ALL` or combinaison of `ACK.{CMD_NAME_UPPERCASE}` enum, see ACK_LIST)  
     - Returns ack for `ACK_MODE`, if Argument 0 != `ACK.NONE`  
     - **Details** The ack sent is the two bytes [`0xAA`, `{CMD_CODE}`]  
     - **Details** There is no ack for commands that already returns data.
