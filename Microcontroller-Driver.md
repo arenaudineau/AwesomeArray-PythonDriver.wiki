@@ -32,15 +32,16 @@ m = mcd.MCDriver(pid={correct_pid})
 
 #### Microcontroller port already open
 ```
-TODO: actual error message....
+serial.serialutil.SerialException: could not open port '{PORT}': PermissionError(13, 'Access is denied.', None, 5)
 ```
 
 The serial connection is already opened somewhere else, check if there are no other instance of AwesomeArrayDriver running (for example in another Jupyter Notebook ; you may want to interrupt/restart the kernel)
 
 #### Lost microcontroller connection
 ```
-msg
+serial.serialutil.SerialException: WriteFile failed (PermissionError(13, 'The device does not recognize the command.', None, 22))
 ```
+This error will not happen right after the initialization but can appear when using it. It means the USB cable have been plugged out or that the connection has timed out.
 
 ## Usage for the Awesome Array Driver
 ```python
