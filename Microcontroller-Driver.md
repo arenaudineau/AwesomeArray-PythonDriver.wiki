@@ -56,12 +56,13 @@ rv = m.cmd(argument0, argument1, ...) # with rv = None if cmd is a 'procedure' c
     
     
 * `fill_srs`: ['procedure' command]
-    Fill the five Shift Registers
+    Fill the five Shift Registers  
     - Arguments 0->7:   Value of SR.WLE, encoded with little endianness
     - Arguments 8->15:  Value of SR.WLO, encoded with little endianness
     - Arguments 16->23: Value of SR.SL , encoded with little endianness
     - Arguments 24->31: Value of SR.BL , encoded with little endianness
     - Arguments 32->39: Value of SR.BLB, encoded with little endianness
+
 
 * `set_cs`: ['procedure' command]  
     Set a Control Signal  
