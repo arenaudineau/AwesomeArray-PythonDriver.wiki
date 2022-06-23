@@ -53,7 +53,8 @@ msg
 * `fill_srs`: ['procedure' command]
     Fill the five Shift Registers
     - Argument 0->7: Value of WLE Shift Register, encoded with a little endianness
-- Argument 0->7: Value of WLE Shift Register, encoded with a little endianness
+    - Argument 0->7: Value of WLE Shift Register, encoded with a little endianness
+    - Argument 0->7: Value of WLE Shift Register, encoded with a little endianness
 
 
 * `set_cs`: ['procedure' command]  
