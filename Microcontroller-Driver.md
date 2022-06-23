@@ -43,7 +43,11 @@ msg
 ```
 
 ## Usage for the Awesome Array Driver
-### Description of the commands
+```python
+rv = m.cmd(argument0, argument1, ...) # with rv = None if cmd is a 'procedure' command
+```
+
+### Commands reference
 * `set_sr`: ['procedure' command]  
     Set Shift Register input bit  
     - Argument 0: Shift Register identifier (see SR_LIST)  
@@ -52,10 +56,11 @@ msg
     
 * `fill_srs`: ['procedure' command]
     Fill the five Shift Registers
-    - Argument 0->7: Value of WLE Shift Register, encoded with a little endianness
-    - Argument 0->7: Value of WLE Shift Register, encoded with a little endianness
-    - Argument 0->7: Value of WLE Shift Register, encoded with a little endianness
-
+    - Arguments 0->7:   Value of SR.WLE, encoded with little endianness
+    - Arguments 8->15:  Value of SR.WLO, encoded with little endianness
+    - Arguments 16->23: Value of SR.SL , encoded with little endianness
+    - Arguments 24->31: Value of SR.BL , encoded with little endianness
+    - Arguments 32->39: Value of SR.BLB, encoded with little endianness
 
 * `set_cs`: ['procedure' command]  
     Set a Control Signal  
