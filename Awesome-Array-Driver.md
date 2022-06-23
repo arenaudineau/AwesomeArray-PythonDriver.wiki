@@ -69,10 +69,18 @@ serial.serialutil.SerialException: WriteFile failed (PermissionError(13, 'The de
 This error will not happen right after the initialization but can appear when using it. It means the USB cable have been plugged out or that the connection has timed out.
 
 #### B1530 not found
-
+```
+Exception: -5: Error in WGFMU_openSession("GPIB0::18::INSTR");
+        viReadSTB returned -1073807304.
+```
+Check the connection or that EasyEXPERT on the B1500A has been closed.
 
 #### B1530 already open
-
+```
+Exception: -3: Error in WGFMU_openSession("GPIB0::18::INSTR");
+        A session has already been opened by WGFMU_openSession("GPIB0::18::INSTR").
+```
+The connection is already opened somewhere else, check if there are no other instance of AwesomeArrayDriver running (for example in another Jupyter Notebook ; you may want to interrupt/restart the kernel)
 
 ## Usage
 For now, the driver configures by default the Awesome Array, and can only be used, in CARAC mode.
