@@ -47,7 +47,7 @@ Make sure the microcontroller is connected. There are two USB port on the board:
 * `USER` is used for serial communication and IS used by the driver, it must be connected to the PC the driver is run from ;
 
 By default, the driver is looking for a USB device with a Product IDentifier (`PID`): `22336`.  
-For some reason the board may not have this one. You can either change it by reprogramming the microcontroller (in STM32Cube, in the project, `ioc` file, search `USB DEVICE` on the left, go down, `Product Identifier` (or something else, TODO)) or provide it to the driver:   
+For some reason the board may not have this one. You can either change it by reprogramming the microcontroller (in STM32Cube, in the project, `ioc` file, search for `USB_DEVICE` on the left panel, go down, `Device Descriptor` panel, `PID (Product IDentifier)`) or provide it to the driver:   
 `aad.print_ports()` will show every device connected and its associated PID. (⚠️ This is NOT `STMicroelectronics STLink Virtual COM Port`)
 
 You can then use:
