@@ -19,7 +19,7 @@ Exception: µc not found, please verify its connection or specify its PID
 
 Make sure the microcontroller is connected. There are two USB port on the board:
 * `PWR` is used to power and program it and is NOT used by the driver, it may be connected to the PC the driver is run from, or another one ;
-* `USR` is used for serial communication and IS used by the driver, it must be connected to the PC the driver is run from ;
+* `USER` is used for serial communication and IS used by the driver, it must be connected to the PC the driver is run from ;
 
 By default, the driver is looking for a USB device with a Product IDentifier (`PID`): `22336`.  
 For some reason the board may not have this one. You can either change it by reprogramming the microcontroller (in STM32Cube, in the project, `ioc` file, search `USB DEVICE` on the left, go down, `Product Identifier` (or something else, TODO)) or provide it to the driver:   
