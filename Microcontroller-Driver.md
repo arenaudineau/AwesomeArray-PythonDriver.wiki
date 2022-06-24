@@ -125,7 +125,7 @@ The main one is the commands (`CMD`) enum which are the instructions programmed 
 ```python
 class CMD(IntEnum):
   SET_SR     = 0
-  FILL_SRs   = en_autp() # Will return the next enum val, i.e. 1
+  FILL_SRs   = en_auto() # Will return the next enum val, i.e. 1
   SET_CS     = en_auto() # 2
   SET_ADR_R  = en_auto() # 3
   SET_ADR_C  = en_auto() # etc...
