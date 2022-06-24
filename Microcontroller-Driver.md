@@ -147,7 +147,7 @@ For any item of this enumeration, `MCDriver` will generate a function of the exa
 The parameters can either be integers - that will be converted into little-endian bytes (Least Significant Bit at the beginning) using the function `mcd.as_bytes({int_param})` - or directly raw [bytes](https://docs.python.org/3/c-api/bytes.html).  
 The return value (if there is one) is a (an array of) byte(s), the endianness is µc-implementation-defined (refer to the reference again) but may be converted to integer afterward when they are little-endian bytes with `mcd.as_int({little_endian_bytes})`.
 
-Whether the command will return a value or not depends on the nature of it:
+Whether the command will return a value or not depend on the nature of it:
 <p align="center">
 <img src="https://user-images.githubusercontent.com/107047769/175062085-29591154-8803-4954-a635-6514407845e9.png" alt="Commands type" />
 </p>
@@ -173,7 +173,7 @@ If a command is defined as a `procedure`, calling it will block until Python rec
 
 `ACK`s are messages sent from the microcontroller to Python to *acknowledge* the complete execution of the procedure, in order not to call another one before the µc can handle it.
 
-By default, ACK is not asked for any command (except when initialized through the `AwesomeArrayDriver` which activate them all). To change this setting, you must use the command `ACK_MODE`:
+By default, ACK is not asked for any command (except when initialized with the `AwesomeArrayDriver` which activate them all). To change this setting, you must use the command `ACK_MODE`:
 ```python
 m.ack_mode(mcd.ACK.SET_SR | mcd.ACK.FILL_SRs) # Will now ask ACKs for the cmds SET_SR and FILL_SRs
 m.ack_mode(mcd.ACK_ALL) # Will now ask ACKs for every cmds
