@@ -85,7 +85,7 @@ The connection is already opened somewhere else, check if there are no other ins
 ## Usage
 For now, the driver configures by default the Awesome Array, and can only be used, in CARAC mode.
 
-A memristor can be located by three parameters:
+A memristor can be addressed by three parameters:
 * `col`: its column index in the Test Array ;
 * `row`: its row index in the Test Array ;
 * `bar`: boolean to adress the complementary memristor if True [False by default]
