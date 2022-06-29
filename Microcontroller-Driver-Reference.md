@@ -1,4 +1,3 @@
-## Commands reference
 * `set_sr`: ['procedure' command]  
     Set Shift Register input bit  
     - Argument 0: Shift Register identifier (see SR_LIST)  
