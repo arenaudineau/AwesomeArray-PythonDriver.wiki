@@ -66,7 +66,7 @@ On each of them you can perform the operations: `form`, `set`, `reset` and `read
 
 Words in the Awesome Array are 64 bits long (64x64 * 2 = 8 192 memristors). The constant `aad.SR_WORD_SIZE` is set to this value for more explicit code.
 
-#### Examples
+### Examples
 ```python
 """
 Forms each memristor
