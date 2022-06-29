@@ -1,5 +1,5 @@
 ## Installation verification
-See [here](https://github.com/arenaudineau/Template-PythonDriver/wiki)
+See [here](https://github.com/arenaudineau/Template-PythonDriver/wiki).
 
 ## Initialization
 
