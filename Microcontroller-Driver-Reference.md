@@ -1,6 +1,3 @@
-## Import and initialization
-See [wiki](https://github.com/arenaudineau/Template-PythonDriver/wiki/Microcontroller-Driver) in the Template repo by replacing `{template}` by `aad` or `AwesomeArrayDriver`.
-
 ## Commands reference
 * `set_sr`: ['procedure' command]  
     Set Shift Register input bit  
